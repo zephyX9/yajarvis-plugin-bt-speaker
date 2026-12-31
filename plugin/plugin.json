@@ -1,0 +1,191 @@
+{
+  "id": "bt-speaker",
+  "name": "Блютуз-колонка",
+  "version": "1.3.0",
+  "description": "Голосом: поиск и подключение Bluetooth-колонок и наушников, автоподключение при включении музыки.",
+  "author": "zephyX9",
+  "homepage": "https://github.com/zephyX9/yajarvis-plugin-bt-speaker",
+  "kind": "lua",
+  "main": "main.lua",
+  "api": 1,
+  "category": "media",
+  "types": [
+    "tools"
+  ],
+  "icon": "speaker",
+  "min_core": "0.11.9",
+  "live_page": true,
+  "provides": [
+    "commands",
+    "tools"
+  ],
+  "permissions": [
+    "commands",
+    "tools",
+    "network",
+    "storage",
+    "timers",
+    "say",
+    "spectrum"
+  ],
+  "network_allow": [
+    "127.0.0.1"
+  ],
+  "settings": [
+    {
+      "key": "panel_password",
+      "label": "Пароль панели Джарвиса",
+      "type": "password",
+      "required": true,
+      "hint": "Тот же, что при входе в настройки колонки. Плагин управляет Bluetooth через панель и никуда, кроме самой колонки, пароль не отправляет."
+    },
+    {
+      "key": "auto_mode",
+      "label": "Автоподключение",
+      "type": "select",
+      "default": "music",
+      "options": [
+        "off",
+        "music",
+        "always"
+      ],
+      "option_labels": {
+        "off": "Только по команде",
+        "music": "Когда включается музыка",
+        "always": "Всегда, как только колонка рядом"
+      },
+      "hint": "В режиме «Всегда» телефон не сможет играть через Джарвиса: Bluetooth занят внешней колонкой."
+    },
+    {
+      "key": "preferred",
+      "label": "Основная колонка",
+      "type": "select",
+      "default": "",
+      "hint": "Список появится после первого подключения. Пусто: та, что подключалась последней."
+    },
+    {
+      "key": "connect_volume",
+      "type": "range",
+      "label": "Громкость при подключении (0: как в прошлый раз)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 0
+    },
+    {
+      "key": "announce",
+      "label": "Говорить об автоподключении",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "idle_minutes",
+      "label": "Отпустить колонку после тишины",
+      "type": "range",
+      "default": 10,
+      "min": 0,
+      "max": 120,
+      "step": 1,
+      "unit": "мин",
+      "hint": "Только для режима «Когда включается музыка». 0: не отпускать."
+    },
+    {
+      "key": "hold_minutes",
+      "label": "После «отключись» не подключаться",
+      "type": "range",
+      "default": 30,
+      "min": 0,
+      "max": 240,
+      "step": 5,
+      "unit": "мин"
+    },
+    {
+      "key": "retry_minutes",
+      "label": "Пауза после неудачной попытки",
+      "type": "range",
+      "default": 5,
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "мин"
+    },
+    {
+      "key": "quiet",
+      "label": "Ночью само не подключается",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "quiet_from",
+      "label": "Ночь с",
+      "type": "text",
+      "default": "23:00",
+      "options_source": "time",
+      "visible_if": "quiet"
+    },
+    {
+      "key": "quiet_to",
+      "label": "Ночь до",
+      "type": "text",
+      "default": "08:00",
+      "options_source": "time",
+      "visible_if": "quiet"
+    },
+    {
+      "key": "aliases",
+      "label": "Свои названия устройств",
+      "type": "table",
+      "max_items": 20,
+      "add_label": "Добавить",
+      "hint": "Если название латиницей плохо распознаётся: «кухонная» → JBL Flip 5.",
+      "columns": [
+        {
+          "key": "say",
+          "label": "Как говорю"
+        },
+        {
+          "key": "name",
+          "label": "Имя или адрес устройства"
+        }
+      ],
+      "fields": [
+        {
+          "key": "say",
+          "label": "Как говорю",
+          "type": "text"
+        },
+        {
+          "key": "name",
+          "label": "Имя или адрес устройства",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "key": "panel_port",
+      "label": "Порт панели",
+      "type": "number",
+      "default": 0,
+      "hint": "0: найти самому (8080, 8088, 8081, 8090)."
+    }
+  ],
+  "actions": [
+    {
+      "id": "check",
+      "label": "Проверить связь"
+    },
+    {
+      "id": "scan",
+      "label": "Найти устройства"
+    },
+    {
+      "id": "connect",
+      "label": "Подключить"
+    },
+    {
+      "id": "disconnect",
+      "label": "Отключить колонку"
+    }
+  ]
+}
